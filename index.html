@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Sorry Princess 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(
+180deg,
+#ffe4ef 0%,
+#ffb6d0 35%,
+#f47fae 70%,
+#d94d8b 100%
+);
+overflow:hidden;
+height:100vh;
+position:relative;
+}
+
+/* HALAMAN */
+
+.page{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100dvh;
+padding:25px;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+z-index:10;
+
+opacity:0;
+transform:translateY(30px);
+transition:.5s;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+transform:translateY(0);
+}
+
+/* JUDUL */
+
+.title{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+color:white;
+margin-bottom:15px;
+
+text-shadow:
+0 0 10px rgba(255,255,255,.5),
+0 0 20px rgba(255,255,255,.3);
+}
+
+/* TEKS */
+
+.text{
+max-width:350px;
+line-height:1.8;
+font-size:1rem;
+color:white;
+}
+
+/* GAMBAR */
+
+.img-box img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:20px;
+padding:8px;
+background:white;
+box-shadow:0 10px 30px rgba(217,77,139,.25);
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn-group{
+display:flex;
+gap:15px;
+margin-top:25px;
+}
+
+button{
+border:none;
+padding:14px 35px;
+border-radius:15px;
+background:#e75494;
+color:white;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 8px 20px rgba(231,84,148,.35);
+}
+
+button:hover{
+background:#d83d82;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+/* SURAT */
+
+.letter{
+width:95%;
+max-width:380px;
+max-height:85vh;
+
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,.4);
+
+padding:25px;
+border-radius:20px;
+
+text-align:left;
+line-height:1.9;
+color:white;
+
+box-shadow:0 15px 30px rgba(180,50,110,.15);
+
+/* SCROLL LONG TEXT */
+
+overflow-y:auto;
+overscroll-behavior:contain;
+-webkit-overflow-scrolling:touch;
+scrollbar-width:none;
+}
+
+.letter::-webkit-scrollbar{
+display:none;
+}
+
+.letter center{
+margin-top:25px;
+padding-bottom:5px;
+}
+
+/* EMOJI LAUT */
+
+.ocean{
+position:fixed;
+bottom:-100px;
+opacity:.35;
+pointer-events:none;
+animation:floatOcean linear infinite;
+z-index:1;
+}
+
+@keyframes floatOcean{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120vh);
+}
+
+}
+
+/* GELOMBANG */
+
+.wave{
+position:fixed;
+bottom:0;
+left:0;
+width:200%;
+height:120px;
+background:rgba(255,255,255,.2);
+border-radius:45%;
+animation:waveMove 12s linear infinite;
+z-index:2;
+}
+
+.wave2{
+height:90px;
+opacity:.5;
+animation-duration:18s;
+}
+
+@keyframes waveMove{
+
+from{
+transform:translateX(0);
+}
+
+to{
+transform:translateX(-50%);
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.title{
+font-size:2.6rem;
+}
+
+.text{
+font-size:.95rem;
+}
+
+.img-box img{
+width:150px;
+height:150px;
+}
+
+button{
+font-size:16px;
+padding:12px 30px;
+}
+
+.letter{
+width:95%;
+max-height:82vh;
+padding:22px;
+font-size:14px;
+line-height:1.9;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIK -->
+
+<audio id="bgm" autoplay loop muted>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="img-box">
+<img src="icon1.gif">
+</div>
+
+<button onclick="showPage('page2')">
+tap >
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<div class="img-box">
+<img src="icon1.jpg">
+</div>
+
+<h1 class="title">
+I'm sorry, nisaa'
+</h1>
+
+<p class="text">
+Sometimes we hurt the people we love the most.
+This page is a small way to say, I'm sorry.
+</p>
+
+<div class="btn-group">
+
+<button onclick="showPage('page3')">
+Yes
+</button>
+
+<button id="noBtn">
+No
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<div class="img-box">
+<img src="icon2.jpg">
+</div>
+
+<p class="text">
+i know i made a mistake. im not perfect.but i tried my best
+</p>
+
+<button onclick="showPage('page4')">
+forgive me!!
+</button>
+
+</div>
+
+
+<!-- PAGE 4-->
+
+<div class="page" id="page4">
+
+<div class="letter">
+
+I’m sorry if I hurt your feelings without realizing it.
+
+<br><br>
+
+Nisaa, first of all, I want to apologize if I made you feel upset today, especially when I suddenly ended the call earlier.
+
+<br><br>
+
+Honestly, I don’t even know what I did wrong. Maybe I did something that hurt you without even realizing it. I made this website for you because I genuinely don’t know how else to apologize or how to make things right with you.
+
+<br><br>
+
+I don’t want this argument to last any longer than it has to. And I know you might say that you’ll be okay tomorrow, but deep down, who really knows how you feel, right?
+
+<br><br>
+
+I honestly don’t know what else to say anymore. But if you’re reading this, I hope it can soften your heart just a little, hehe.
+
+<br><br>
+
+When you’ve calmed down and feel better, come talk to me again. I’ll be here, ready to listen.
+
+<br><br>
+
+I’m truly sorry, Nisaa. ❤️
+
+<center>
+
+<button onclick="showPage('page5')">
+Continue
+</button>
+
+</center>
+
+</div>
+
+</div>
+
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<div class="img-box">
+<img src="icon4.gif">
+</div>
+
+<p class="text">
+
+Thank you for reading my apology.
+
+Thank you for every smile.
+
+</p>
+
+<br>
+
+<button onclick="showPage('page1')">
+replay
+</button>
+
+</div>
+
+<!-- GELOMBANG -->
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+<script>
+
+/* GANTI HALAMAN */
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+/* RESET SCROLL SAAT MEMBUKA PAGE 4 */
+
+if(id === 'page4'){
+document.querySelector('.letter').scrollTop = 0;
+}
+
+}
+
+/* TOMBOL NO KABUR */
+
+const noBtn =
+document.getElementById("noBtn");
+
+function moveButton(){
+
+const x =
+(Math.random()*220)-110;
+
+const y =
+(Math.random()*140)-70;
+
+noBtn.style.transform =
+`translate(${x}px,${y}px)`;
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+/* AUTOPLAY MOBILE */
+
+document.body.addEventListener('click',()=>{
+
+const music =
+document.getElementById('bgm');
+
+music.muted=false;
+music.play();
+
+},{once:true});
+
+/* EMOJI LAUT */
+
+const icons = [
+
+"🌊",
+"🐳",
+"🐬",
+"🐠",
+"🐟",
+"🐙",
+"🪼",
+"🐚",
+"⭐",
+"🫧"
+
+];
+
+for(let i=0;i<40;i++){
+
+const span =
+document.createElement("span");
+
+span.className="ocean";
+
+span.innerHTML =
+icons[Math.floor(Math.random()*icons.length)];
+
+span.style.left =
+Math.random()*100+"vw";
+
+span.style.fontSize =
+(20+Math.random()*20)+"px";
+
+span.style.animationDuration =
+(8+Math.random()*10)+"s";
+
+span.style.animationDelay =
+Math.random()*5+"s";
+
+document.body.appendChild(span);
+
+}
+
+</script>
+
+</body>
+</html>
